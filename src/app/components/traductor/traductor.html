@@ -1,33 +1,32 @@
-<div class="contenedor">
-
-  <h2>Traductor</h2>
-
-  <input
-    [(ngModel)]="texto"
-    placeholder="Ingrese texto">
-
-  <br><br>
-
-  <select [(ngModel)]="origen">
-    <option value="es">Español</option>
-    <option value="en">Inglés</option>
-    <option value="pt">Portugués</option>
-  </select>
-
-  <select [(ngModel)]="destino">
-    <option value="es">Español</option>
-    <option value="en">Inglés</option>
-    <option value="pt">Portugués</option>
-  </select>
-
-  <br><br>
-
-  <button (click)="traducir()">
-    Traducir
-  </button>
-
-  <hr>
-
-  <h3>{{ resultado }}</h3>
-
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">Traductor de Texto</h3>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Idioma Origen</label>
+          <select class="form-select mb-2" [(ngModel)]="origen">
+            <option value="es">Español</option>
+            <option value="en">Inglés</option>
+            <option value="fr">Francés</option>
+          </select>
+          <textarea class="form-control" rows="4" [(ngModel)]="textoOrigen" placeholder="Escriba aquí el texto a traducir..."></textarea>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Idioma Destino</label>
+          <select class="form-select mb-2" [(ngModel)]="destino">
+            <option value="es">Español</option>
+            <option value="en">Inglés</option>
+            <option value="fr">Francés</option>
+          </select>
+          <textarea class="form-control" rows="4" [(ngModel)]="textoDestino" readonly></textarea>
+        </div>
+      </div>
+      <div class="text-center">
+        <button class="btn btn-primary btn-lg" (click)="traducir()">TRADUCIR</button>
+      </div>
+    </div>
+  </div>
 </div>

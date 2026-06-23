@@ -1,30 +1,48 @@
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class PublicacionService {
-
-  private api = 'http://localhost:3000/publicaciones';
+  private urlPublicaciones = 'http://localhost:3000/api/publicaciones';
+  private urlEmpleados = 'http://localhost:3000/api/empleados';
 
   constructor(private http: HttpClient) {}
 
-  obtenerTodas() {
-    return this.http.get(this.api);
+  getPublicaciones(): Observable<any[]> {
+    return this.http.get<any[]>(this.urlPublicaciones);
   }
 
-  buscar(titulo: string, vigente: boolean) {
-    return this.http.get(
-      `${this.api}/buscar?titulo=${titulo}&vigente=${vigente}`
-    );
+  getPublicacionesFiltradas(titulo: string, vigente: string): Observable<any[]> {
+    let params = new HttpParams();
+    if (titulo) {
+      params = params.set('titulo', titulo);
+    }
+    if (vigente !== '') {
+      params = params.set('vigente', vigente);
+    }
+    return this.http.get<any[]>(this.urlPublicaciones, { params });
   }
 
-  crear(data: any) {
-    return this.http.post(this.api, data);
+  getPublicacionPorId(id: string): Observable<any> {
+    return this.http.get<any>(`${this.urlPublicaciones}/${id}`);
   }
 
-  eliminar(id: number) {
-    return this.http.delete(`${this.api}/${id}`);
+  createPublicacion(publicacion: any): Observable<any> {
+    return this.http.post(this.urlPublicaciones, publicacion);
+  }
+
+  updatePublicacion(id: string, publicacion: any): Observable<any> {
+    return this.http.put(`${this.urlPublicaciones}/${id}`, publicacion);
+  }
+
+  deletePublicacion(id: string): Observable<any> {
+    return this.http.delete(`${this.urlPublicaciones}/${id}`);
+  }
+
+  getEmpleados(): Observable<any[]> {
+    return this.http.get<any[]>(this.urlEmpleados);
   }
 }

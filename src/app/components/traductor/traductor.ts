@@ -1,61 +1,44 @@
+import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
-
 import { TransaccionService } from '../../services/transaccion';
 
 @Component({
   selector: 'app-traductor',
+  standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './traductor.html',
-  styleUrl: './traductor.css'
+  styleUrls: ['./traductor.css']
 })
 export class TraductorComponent {
+  textoOrigen: string = '';
+  textoDestino: string = '';
+  origen: string = 'es';
+  destino: string = 'en';
 
-  texto = '';
-  origen = 'es';
-  destino = 'en';
-  resultado = '';
+  constructor(private transaccionService: TransaccionService) {}
 
-  constructor(
-    private http: HttpClient,
-    private transaccionService: TransaccionService
-  ) {}
+  traducir(): void {
+    if (!this.textoOrigen.trim()) {
+      alert('Por favor, ingrese un texto para traducir.');
+      return;
+    }
 
-  traducir() {
+    this.textoDestino = `[Traducción simulada al ${this.destino.toUpperCase()}] ${this.textoOrigen}`;
 
-    const body = {
-      q: this.texto,
-      source: this.origen,
-      target: this.destino,
-      format: 'text'
+    const nuevaTransaccion = {
+      textoOrigen: this.textoOrigen,
+      textoDestino: this.textoDestino,
+      sourceLanguage: this.origen,
+      targetLanguage: this.destino
     };
 
-    this.http.post<any>(
-      'https://libretranslate.de/translate',
-      body
-    )
-    .subscribe({
-      next: (resp) => {
-
-        this.resultado = resp.translatedText;
-
-        const registro = {
-          monedaOrigen: this.origen,
-          cantidadOrigen: 1,
-          monedaDestino: this.destino,
-          cantidadDestino: 1,
-          emailCliente: 'alumno@tp.com',
-          tasaConversion: 1
-        };
-
-        this.transaccionService
-          .crear(registro)
-          .subscribe();
+    this.transaccionService.createTransaccion(nuevaTransaccion).subscribe({
+      next: (res) => {
+        console.log('Transacción guardada con éxito', res);
       },
       error: (err) => {
-        console.log(err);
+        console.error('Error al guardar la transacción:', err);
       }
     });
   }

@@ -1,1 +1,57 @@
-<p>publicacion-form works!</p>
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">{{ esEdicion ? 'Modificar Publicación' : 'Nueva Publicación' }}</h3>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="guardar()">
+        
+        <div class="mb-3">
+          <label class="form-label">Título *</label>
+          <input type="text" class="form-control" [(ngModel)]="publicacion.titulo" name="titulo" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Contenido *</label>
+          <textarea class="form-control" rows="4" [(ngModel)]="publicacion.contenido" name="contenido" required></textarea>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Empleado que publica *</label>
+            <select class="form-select" [(ngModel)]="publicacion.empleado" name="empleado" required>
+              <option value="" disabled selected>Seleccione un empleado...</option>
+              <option *ngFor="let emp of empleados" [ngValue]="emp">
+                {{ emp.apellido }}, {{ emp.nombre }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Fecha de Publicación</label>
+            <input type="date" class="form-control" [(ngModel)]="publicacion.fechaPublicacion" name="fechaPublicacion">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Imagen Asociada (Carga automática en Base64)</label>
+          <input type="file" class="form-control" (change)="onFileChange($event)" accept="image/*">
+          <div *ngIf="publicacion.imagenAsociada" class="mt-2">
+            <img [src]="publicacion.imagenAsociada" style="max-height: 150px;" class="img-thumbnail">
+          </div>
+        </div>
+
+        <div class="mb-3 form-check">
+          <input type="checkbox" class="form-check-input" id="vigente" [(ngModel)]="publicacion.vigente" name="vigente">
+          <label class="form-check-label" for="vigente">Publicación Vigente</label>
+        </div>
+
+        <div class="d-flex gap-2 justify-content-end">
+          <button type="button" class="btn btn-secondary" routerLink="/publicaciones">Cancelar</button>
+          <button type="submit" class="btn btn-success">Guardar Publicación</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

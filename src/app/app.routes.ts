@@ -1,9 +1,8 @@
 import { Routes } from '@angular/router';
-
+import { HistorialComponent } from './components/historial/historial';
 import { TraductorComponent } from './components/traductor/traductor';
-import { Historial } from './components/historial/historial';
-import { PublicacionesList } from './components/publicaciones-list/publicaciones-list';
-import { PublicacionForm } from './components/publicacion-form/publicacion-form';
+import { PublicacionesListComponent } from './components/publicaciones-list/publicaciones-list';
+import { PublicacionFormComponent } from './components/publicacion-form/publicacion-form';
 
 export const routes: Routes = [
   {
@@ -17,14 +16,14 @@ export const routes: Routes = [
   },
   {
     path: 'historial',
-    component: Historial
+    component: HistorialComponent
   },
   {
     path: 'publicaciones',
-    component: PublicacionesList
+    component: PublicacionesListComponent
   },
   {
     path: 'nueva-publicacion',
-    component: PublicacionForm
+    component: PublicacionFormComponent
   }
 ];

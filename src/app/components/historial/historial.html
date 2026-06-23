@@ -1,1 +1,65 @@
-<p>historial works!</p>
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">Historial de Transacciones</h3>
+    </div>
+    <div class="card-body">
+      
+      <div class="row g-3 mb-4 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label">Idioma Origen</label>
+          <select class="form-select" [(ngModel)]="idiomaOrigenFiltro">
+            <option value="" disabled selected>Seleccione Origen...</option>
+            <option value="es">Español</option>
+            <option value="en">Inglés</option>
+            <option value="fr">Francés</option>
+          </select>
+        </div>
+        
+        <div class="col-md-4">
+          <label class="form-label">Idioma Destino</label>
+          <select class="form-select" [(ngModel)]="idiomaDestinoFiltro">
+            <option value="" disabled selected>Seleccione Destino...</option>
+            <option value="es">Español</option>
+            <option value="en">Inglés</option>
+            <option value="fr">Francés</option>
+          </select>
+        </div>
+
+        <div class="col-md-4 d-flex gap-2">
+          <button type="button" class="btn btn-success w-100" (click)="recuperarPorFiltro()">
+            RECUPERAR POR FILTRO
+          </button>
+          <button type="button" class="btn btn-secondary w-100" (click)="recuperarTodos()">
+            RECUPERAR TODOS
+          </button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-striped table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>Texto Origen</th>
+              <th>Texto Destino</th>
+              <th>Origen</th>
+              <th>Destino</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let t of transacciones">
+              <td>{{ t.textoOrigen }}</td>
+              <td>{{ t.textoDestino }}</td>
+              <td>{{ t.sourceLanguage | uppercase }}</td>
+              <td>{{ t.targetLanguage | uppercase }}</td>
+            </tr>
+            <tr *ngIf="transacciones.length === 0">
+              <td colspan="4" class="text-center">No se encontraron transacciones.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>

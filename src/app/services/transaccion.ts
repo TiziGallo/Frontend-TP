@@ -1,26 +1,27 @@
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class TransaccionService {
-
-  private api = 'http://localhost:3000/transacciones';
+  private apiUrl = 'http://localhost:3000/api/transacciones'; 
 
   constructor(private http: HttpClient) {}
 
-  crear(data: any) {
-    return this.http.post(this.api, data);
+  createTransaccion(transaccion: any): Observable<any> {
+    return this.http.post(this.apiUrl, transaccion);
   }
 
-  obtenerTodas() {
-    return this.http.get(this.api);
+  getTransacciones(): Observable<any[]> {
+    return this.http.get<any[]>(this.apiUrl);
   }
 
-  filtrar(origen: string, destino: string) {
-    return this.http.get(
-      `${this.api}/filtro/${origen}/${destino}`
-    );
+  getTransaccionesPorIdioma(origen: string, destino: string): Observable<any[]> {
+    let params = new HttpParams()
+      .set('origen', origen)
+      .set('destino', destino);
+    return this.http.get<any[]>(this.apiUrl, { params });
   }
 }
