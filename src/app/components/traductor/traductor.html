@@ -1,0 +1,33 @@
+<div class="contenedor">
+
+  <h2>Traductor</h2>
+
+  <input
+    [(ngModel)]="texto"
+    placeholder="Ingrese texto">
+
+  <br><br>
+
+  <select [(ngModel)]="origen">
+    <option value="es">Español</option>
+    <option value="en">Inglés</option>
+    <option value="pt">Portugués</option>
+  </select>
+
+  <select [(ngModel)]="destino">
+    <option value="es">Español</option>
+    <option value="en">Inglés</option>
+    <option value="pt">Portugués</option>
+  </select>
+
+  <br><br>
+
+  <button (click)="traducir()">
+    Traducir
+  </button>
+
+  <hr>
+
+  <h3>{{ resultado }}</h3>
+
+</div>
